@@ -44,6 +44,8 @@ Inbox 정리해줘            (또는 /zotero-inbox)
 
 정리 스킬은 제가 쓰는 규칙이라 그대로 맞을 리 없습니다. 설치 후 Claude가 여러분 라이브러리를 살펴보고 몇 가지를 물어본 뒤 여러분 규칙으로 고쳐 씁니다([docs/customize.md](docs/customize.md)). 처음부터 완벽하게 정할 필요는 없습니다. 쓰다가 "앞으로는 이렇게 해줘"라고 하면 규칙이 계속 갱신됩니다.
 
+이미 Zotero에 쌓여 있는 문헌도 이 규칙으로 다시 정리할 수 있습니다. 설치가 끝나면 Claude가 정리할지 묻습니다. 진행하면 먼저 Zotero DB를 백업하고, 메타데이터 점검부터 컬렉션 하나 단위로 시험한 뒤 넓혀 갑니다. 아이템은 지우지 않으니 기존 Word 문서의 인용도 끊기지 않습니다.
+
 ## 라이선스와 피드백
 
 - CSL 파일은 원본 ASA 스타일(Julian Onions, Patrick O'Brien)을 따라 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)입니다.
