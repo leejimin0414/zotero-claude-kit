@@ -1,0 +1,285 @@
+[
+ {
+  "id": "ko-full",
+  "type": "article-journal",
+  "language": "ko",
+  "title": "베스트 댓글의 방향성이 일반댓글의 동조효과에 미치는 영향",
+  "container-title": "한국콘텐츠학회논문지",
+  "volume": "13",
+  "issue": "12",
+  "page": "201-210",
+  "DOI": "10.5392/JKCA.2013.13.12.201",
+  "issued": {
+   "date-parts": [
+    [
+     2013
+    ]
+   ]
+  },
+  "author": [
+   {
+    "literal": "문광수"
+   },
+   {
+    "literal": "김슬"
+   },
+   {
+    "literal": "오세진"
+   }
+  ],
+  "note": "original-author: Moon || Kwangsu\noriginal-author: Kim || Seul\noriginal-author: Oah || Shezeen\noriginal-title: An Effect of the Valence of Best Reply on the Conformity of General Reply\noriginal-container-title: The Journal of the Korea Contents Association"
+ },
+ {
+  "id": "ko-partial",
+  "type": "article-journal",
+  "language": "ko-KR",
+  "title": "성폭력 교수 구하기에 맞선 학습권 투쟁",
+  "container-title": "경제와사회",
+  "issue": "120",
+  "page": "36-60",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "author": [
+   {
+    "literal": "박경태"
+   }
+  ],
+  "note": "original-title: The story of 9 years student’s movement against the saving of sexual violence offender-professor"
+ },
+ {
+  "id": "ko-thesis",
+  "type": "thesis",
+  "language": "ko",
+  "title": "마라톤 참여자의 진지한 여가 경험",
+  "publisher": "연세대학교",
+  "genre": "석사학위논문",
+  "publisher-place": "서울",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "author": [
+   {
+    "literal": "홍길동"
+   }
+  ],
+  "note": "original-author: Hong || Gildong\noriginal-title: Serious leisure experiences of marathon participants\noriginal-publisher: Yonsei University\noriginal-publisher-place: Seoul\noriginal-genre: MA thesis"
+ },
+ {
+  "id": "ko-trans",
+  "type": "book",
+  "language": "ko",
+  "title": "구별짓기",
+  "publisher": "새물결",
+  "publisher-place": "서울",
+  "issued": {
+   "date-parts": [
+    [
+     2005
+    ]
+   ]
+  },
+  "author": [
+   {
+    "family": "Bourdieu",
+    "given": "Pierre"
+   }
+  ],
+  "translator": [
+   {
+    "literal": "최종철"
+   }
+  ],
+  "original-publisher": "Les Éditions de Minuit",
+  "note": "original-title: La Distinction"
+ },
+ {
+  "id": "ko-book",
+  "type": "book",
+  "language": "ko",
+  "title": "한국 사회의 여가",
+  "publisher": "한울",
+  "publisher-place": "서울",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "author": [
+   {
+    "literal": "김철수"
+   },
+   {
+    "literal": "이영희"
+   }
+  ],
+  "note": "original-author: Kim || Cheolsu\noriginal-author: Lee || Younghee\noriginal-title: Leisure in Korean Society\noriginal-publisher: Hanul Academy\noriginal-publisher-place: Seoul"
+ },
+ {
+  "id": "en",
+  "type": "article-journal",
+  "language": "en",
+  "title": "Social influence in user comments",
+  "container-title": "New Media & Society",
+  "volume": "19",
+  "issue": "7",
+  "page": "1034-1051",
+  "DOI": "10.1177/1461444815625942",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "author": [
+   {
+    "family": "Zerback",
+    "given": "Thomas"
+   },
+   {
+    "family": "Fawzi",
+    "given": "Nayla"
+   }
+  ]
+ },
+ {
+  "id": "ko-4au",
+  "type": "article-journal",
+  "language": "ko",
+  "title": "국내 댓글 효과 연구에 대한 메타 분석",
+  "container-title": "언론정보연구",
+  "volume": "57",
+  "issue": "2",
+  "page": "5-49",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "author": [
+   {
+    "literal": "염정윤"
+   },
+   {
+    "literal": "김류원"
+   },
+   {
+    "literal": "정세훈"
+   },
+   {
+    "literal": "홍길동"
+   }
+  ],
+  "note": "original-author: Yum || Jung-Yoon\noriginal-author: Kim || Ryuwon\noriginal-author: Jeong || Se-Hoon\noriginal-author: Hong || Gildong\noriginal-title: A Meta-Analysis of the Effects of User Comments\noriginal-container-title: Journal of Communication Research"
+ },
+ {
+  "id": "en-ed",
+  "type": "chapter",
+  "language": "en",
+  "title": "the sociology of running",
+  "container-title": "handbook of leisure",
+  "page": "10-20",
+  "publisher": "Routledge",
+  "publisher-place": "London",
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "author": [
+   {
+    "family": "Smith",
+    "given": "Jane"
+   }
+  ],
+  "editor": [
+   {
+    "family": "Doe",
+    "given": "John"
+   }
+  ]
+ },
+ {
+  "id": "ko-chap",
+  "type": "chapter",
+  "language": "ko",
+  "title": "러닝 크루의 사회학",
+  "container-title": "도시와 여가",
+  "page": "45-70",
+  "publisher": "한울",
+  "publisher-place": "서울",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "author": [
+   {
+    "literal": "이민지"
+   }
+  ],
+  "editor": [
+   {
+    "literal": "박영수"
+   }
+  ],
+  "note": "original-author: Lee || Minji\noriginal-title: The Sociology of Running Crews\noriginal-container-title: City and Leisure\noriginal-publisher: Hanul Academy\noriginal-publisher-place: Seoul"
+ },
+ {
+  "id": "ko-news",
+  "type": "article-newspaper",
+  "language": "ko",
+  "title": "마라톤 열풍",
+  "container-title": "한겨레",
+  "page": "A12",
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     3,
+     17
+    ]
+   ]
+  },
+  "author": [
+   {
+    "literal": "김기자"
+   }
+  ],
+  "note": "original-author: Kim || Gija\noriginal-title: The Marathon Boom\noriginal-container-title: The Hankyoreh"
+ },
+ {
+  "id": "ko-report",
+  "type": "report",
+  "language": "ko",
+  "title": "2023 국민여가활동조사",
+  "publisher": "문화체육관광부",
+  "publisher-place": "세종",
+  "genre": "연구보고서",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "note": "original-title: 2023 National Leisure Activity Survey\noriginal-publisher: Ministry of Culture, Sports and Tourism\noriginal-publisher-place: Sejong\noriginal-genre: Research report"
+ }
+]
