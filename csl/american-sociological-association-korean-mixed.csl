@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" page-range-format="chicago" default-locale="en-US">
+  <info>
+    <title>ASA + 국문 문헌 (한국 사회학 관행)</title>
+    <title-short>ASA-KO</title-short>
+    <id>http://www.zotero.org/styles/american-sociological-association-korean-mixed</id>
+    <link href="http://www.zotero.org/styles/american-sociological-association" rel="template"/>
+    <author>
+      <name>project_comment (Claude Code 작성)</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="sociology"/>
+    <summary>영문 문헌은 ASA 6th/7th 그대로. 언어(Language) 칸이 ko인 문헌은 한국 사회학 관행: 본문 인용 (김선호·오세욱 2018), 4명 이상이면 (홍길동 외 2020), 참고문헌 김선호·오세욱. 2018. 「제목」. 『학술지』 4(5): 1–12. 국문 문헌을 영문보다 먼저 정렬. 국문 제목 속 따옴표는 작은따옴표. 쉼표판은 asa-korean-comma.csl. 언어별 layout과 if locale은 citeproc-js(Zotero) 확장 문법이라 공식 CSL 검증에서는 경고가 날 수 있다.</summary>
+    <updated>2026-12-20T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License (based on the ASA style by Julian Onions and Patrick O'Brien)</rights>
+  </info>
+  <locale xml:lang="en">
+    <terms>
+      <term name="version">version</term>
+      <!-- 국문 et-al 표시용. ASA 영문 부분은 "and others"를 쓰지 않는다 -->
+      <term name="and others"> 외</term>
+    </terms>
+  </locale>
+  <locale xml:lang="ko">
+    <terms>
+      <!-- "외" 앞 공백을 용어 안에 넣는다. citeproc-js는 로마자로 시작하지 않는 et-al 용어 앞 공백을 지우기 때문(중국어 관행). 그래야 (김선기 외 2023) -->
+      <term name="and others"> 외</term>
+      <!-- 국문 제목 안의 따옴표를 원문처럼 작은따옴표로. Zotero는 제목 속 ' "를 이 용어로 바꿔 찍는다 -->
+      <term name="open-quote">‘</term>
+      <term name="close-quote">’</term>
+      <term name="open-inner-quote">“</term>
+      <term name="close-inner-quote">”</term>
+    </terms>
+  </locale>
+  <!-- ===== 공통: 국문/영문 정렬 키 ===== -->
+  <macro name="lang-sort">
+    <choose>
+      <if locale="ko">
+        <text value="1"/>
+      </if>
+      <else>
+        <text value="2"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- ===== 국문 매크로 ===== -->
+  <macro name="author-ko">
+    <names variable="author">
+      <name form="long" delimiter="·"/>
+      <substitute>
+        <names variable="editor">
+          <name form="long" delimiter="·"/>
+        </names>
+        <choose>
+          <if type="report">
+            <text variable="publisher"/>
+          </if>
+        </choose>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-short-ko">
+    <names variable="author">
+      <name form="long" delimiter="·" et-al-min="4" et-al-use-first="1" et-al-subsequent-min="4" et-al-subsequent-use-first="1" delimiter-precedes-et-al="never"/>
+      <et-al term="and others"/>
+      <substitute>
+        <names variable="editor"/>
+        <choose>
+          <if type="report">
+            <text variable="publisher"/>
+          </if>
+        </choose>
+        <text variable="title" form="short"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="year-date-ko">
+    <choose>
+      <if variable="issued">
+        <group>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+          <text variable="year-suffix"/>
+        </group>
+      </if>
+      <else>
+        <group>
+          <text value="n.d."/>
+          <text variable="year-suffix" prefix="-"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="editor-ko">
+    <group delimiter=" ">
+      <names variable="editor">
+        <name form="long" delimiter="·"/>
+      </names>
+      <text value="편"/>
+    </group>
+  </macro>
+  <macro name="translator-ko">
+    <group delimiter=" ">
+      <names variable="translator">
+        <name form="long" delimiter="·"/>
+      </names>
+      <text value="옮김"/>
+    </group>
+  </macro>
+  <macro name="publisher-ko">
+    <group delimiter=": ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+  <macro name="access-ko">
+    <choose>
+      <if variable="DOI">
+        <!-- 2026-12-20: 영문 ASA(access 매크로)와 같게 "doi:"로 통일 (이전 "https://doi.org/") -->
+        <text variable="DOI" prefix="doi:"/>
+      </if>
+      <else-if type="webpage post-weblog post" match="any">
+        <text variable="URL"/>
+      </else-if>
+    </choose>
+  </macro>
+  <!-- ===== 이하 ASA 원본 매크로 ===== -->
+  <macro name="editor">
+    <names variable="editor">
+      <label form="verb" suffix=" "/>
+      <name and="text" delimiter=", " initialize-with=". "/>
+    </names>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" name-as-sort-order="first" sort-separator=", " delimiter=", " delimiter-precedes-last="always" initialize="false" initialize-with=". "/>
+      <label form="short" prefix=", "/>
+      <substitute>
+        <names variable="editor translator director"/>
+        <choose>
+          <if type="report">
+            <text variable="publisher"/>
+          </if>
+        </choose>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " initialize-with=". "/>
+      <substitute>
+        <names variable="editor director translator"/>
+        <choose>
+          <if type="report">
+            <text variable="publisher"/>
+          </if>
+        </choose>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="access">
+    <group>
+      <choose>
+        <if type="webpage post-weblog post" match="any">
+          <group delimiter=". ">
+            <choose>
+              <if variable="issued" match="none">
+                <group delimiter=" ">
+                  <text term="retrieved" text-case="capitalize-first"/>
+                  <date form="text" variable="accessed"/>
+                </group>
+              </if>
+            </choose>
+            <text variable="URL"/>
+          </group>
+        </if>
+        <else-if type="article-journal report dataset" match="any">
+          <choose>
+            <if variable="DOI">
+              <text variable="DOI" prefix="doi:"/>
+            </if>
+            <else>
+              <text variable="URL"/>
+            </else>
+          </choose>
+        </else-if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="title">
+    <choose>
+      <if type="thesis">
+        <text variable="title" text-case="title"/>
+      </if>
+      <else-if type="book dataset" variable="version" match="all">
+        <text variable="title" font-style="italic"/>
+      </else-if>
+      <else-if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+        <text variable="title" font-style="italic" text-case="title"/>
+      </else-if>
+      <else>
+        <text variable="title" quotes="true" text-case="title"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="publisher">
+    <choose>
+      <if type="thesis manuscript">
+        <group delimiter=", ">
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+          <choose>
+            <if type="manuscript" match="any">
+              <group delimiter=" ">
+                <text variable="genre"/>
+                <text variable="number"/>
+              </group>
+            </if>
+          </choose>
+        </group>
+      </if>
+      <else>
+        <group delimiter=": ">
+          <text variable="publisher-place"/>
+          <text variable="publisher"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="year-date">
+    <choose>
+      <if variable="issued">
+        <group>
+          <group delimiter=" ">
+            <date variable="original-date" form="numeric" date-parts="year" prefix="[" suffix="]"/>
+            <date variable="issued" form="numeric" date-parts="year"/>
+          </group>
+          <text variable="year-suffix"/>
+        </group>
+      </if>
+      <else-if variable="status">
+        <group>
+          <text variable="status" text-case="lowercase"/>
+          <text variable="year-suffix" prefix="-"/>
+        </group>
+      </else-if>
+      <else>
+        <group>
+          <text term="no date" form="short"/>
+          <text variable="year-suffix" prefix="-"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="year-sort">
+    <choose>
+      <if variable="issued">
+        <date variable="issued" form="numeric" date-parts="year"/>
+      </if>
+      <else-if variable="status">
+        <group>
+          <text variable="status" text-case="lowercase"/>
+          <text variable="year-suffix" prefix="-"/>
+        </group>
+      </else-if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="day-month">
+    <date variable="issued">
+      <date-part name="month"/>
+      <date-part name="day" prefix=" "/>
+    </date>
+  </macro>
+  <macro name="pages">
+    <label variable="page" form="short" suffix=" " text-case="capitalize-first"/>
+    <text variable="page"/>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition" suffix="."/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="volume">
+    <group delimiter=" ">
+      <label text-case="capitalize-first" variable="volume" form="short"/>
+      <text variable="volume"/>
+    </group>
+  </macro>
+  <macro name="report">
+    <choose>
+      <if type="report" match="any">
+        <group delimiter=". ">
+          <text variable="genre" font-style="italic"/>
+          <text variable="number"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <citation et-al-min="4" et-al-use-first="1" et-al-subsequent-min="3" et-al-subsequent-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-names="true" disambiguate-add-givenname="true" collapse="year">
+    <sort>
+      <key macro="lang-sort"/>
+      <key macro="author-short"/>
+      <key macro="year-sort"/>
+    </sort>
+    <!-- 국문: (김선호·오세욱 2018), (홍길동 외 2020) -->
+    <layout locale="ko" prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=":">
+        <group delimiter=" ">
+          <text macro="author-short-ko"/>
+          <text macro="year-date-ko"/>
+        </group>
+        <text variable="locator"/>
+      </group>
+    </layout>
+    <!-- 영문 등 나머지: ASA 그대로 -->
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=":">
+        <group delimiter=" ">
+          <text macro="author-short"/>
+          <text macro="year-date"/>
+        </group>
+        <text variable="locator"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort>
+      <key macro="lang-sort"/>
+      <key macro="author"/>
+      <key macro="year-sort"/>
+      <key variable="title"/>
+    </sort>
+    <!-- 국문: 김선호·오세욱. 2018. 「제목」. 『학술지』 4(5): 1–12. -->
+    <layout locale="ko" suffix=".">
+      <group delimiter=". ">
+        <text macro="author-ko"/>
+        <text macro="year-date-ko"/>
+        <choose>
+          <if type="article-journal" match="any">
+            <text variable="title" prefix="「" suffix="」"/>
+            <group delimiter=" ">
+              <text variable="container-title" prefix="『" suffix="』"/>
+              <group delimiter=": ">
+                <group>
+                  <text variable="volume"/>
+                  <text variable="issue" prefix="(" suffix=")"/>
+                </group>
+                <text variable="page"/>
+              </group>
+            </group>
+          </if>
+          <else-if type="article-newspaper article-magazine" match="any">
+            <text variable="title" prefix="「" suffix="」"/>
+            <group delimiter=", ">
+              <text variable="container-title" prefix="『" suffix="』"/>
+              <date variable="issued">
+                <date-part name="month" form="numeric" suffix="월 "/>
+                <date-part name="day" suffix="일"/>
+              </date>
+              <text variable="page"/>
+            </group>
+          </else-if>
+          <else-if type="chapter paper-conference entry-encyclopedia entry-dictionary" match="any">
+            <text variable="title" prefix="「" suffix="」"/>
+            <text macro="editor-ko"/>
+            <group delimiter=", ">
+              <text variable="container-title" prefix="『" suffix="』"/>
+              <text variable="page"/>
+            </group>
+            <text macro="publisher-ko"/>
+          </else-if>
+          <else-if type="thesis">
+            <text variable="title" prefix="「" suffix="」"/>
+            <group delimiter=" ">
+              <text variable="publisher"/>
+              <text variable="genre"/>
+            </group>
+          </else-if>
+          <else-if type="book report" match="any">
+            <text variable="title" prefix="『" suffix="』"/>
+            <text variable="edition"/>
+            <text macro="translator-ko"/>
+            <group delimiter=" ">
+              <text variable="genre"/>
+              <text variable="number"/>
+            </group>
+            <text macro="publisher-ko"/>
+          </else-if>
+          <else-if type="webpage post post-weblog" match="any">
+            <text variable="title" prefix="「" suffix="」"/>
+            <text variable="container-title"/>
+          </else-if>
+          <else>
+            <text variable="title" prefix="「" suffix="」"/>
+            <text variable="container-title" prefix="『" suffix="』"/>
+            <text macro="publisher-ko"/>
+          </else>
+        </choose>
+      </group>
+      <text prefix=". " macro="access-ko"/>
+    </layout>
+    <!-- 영문 등 나머지: ASA 그대로 -->
+    <layout suffix=".">
+      <group delimiter=". ">
+        <text macro="author"/>
+        <text macro="year-date"/>
+        <choose>
+          <if type="article-newspaper article-magazine" match="any">
+            <group delimiter=" ">
+              <text macro="title" suffix="."/>
+            </group>
+            <group prefix=" " delimiter=", ">
+              <text variable="container-title" font-style="italic" text-case="title"/>
+              <text macro="day-month"/>
+              <text variable="edition"/>
+              <text variable="page"/>
+            </group>
+          </if>
+          <else-if type="manuscript">
+            <group delimiter=". ">
+              <text macro="title" quotes="true"/>
+              <group prefix=" " delimiter=", ">
+                <text macro="edition"/>
+                <text macro="editor" suffix="."/>
+                <text macro="publisher"/>
+              </group>
+              <text variable="genre"/>
+            </group>
+          </else-if>
+          <else-if type="dataset">
+            <group delimiter=". ">
+              <group delimiter=" ">
+                <group delimiter=": ">
+                  <text macro="title"/>
+                  <group delimiter=" ">
+                    <label text-case="capitalize-first" suffix=" " variable="version"/>
+                    <text variable="version"/>
+                  </group>
+                </group>
+                <text variable="genre" prefix="[" suffix="]"/>
+              </group>
+              <group prefix=" " delimiter=", ">
+                <text macro="edition"/>
+                <text macro="editor" suffix="."/>
+                <text macro="publisher"/>
+              </group>
+            </group>
+          </else-if>
+          <else-if type="thesis">
+            <text macro="title" suffix="." quotes="true"/>
+            <group prefix=" " delimiter=", ">
+              <text macro="edition"/>
+              <text macro="editor" suffix="."/>
+              <text variable="genre"/>
+              <text macro="publisher"/>
+            </group>
+          </else-if>
+          <else-if type="book" variable="version" match="all">
+            <group delimiter=". ">
+              <group>
+                <text macro="title" suffix=" [computer program]"/>
+              </group>
+              <group delimiter=" ">
+                <text term="version" text-case="capitalize-first"/>
+                <text variable="version"/>
+              </group>
+              <text variable="URL"/>
+            </group>
+          </else-if>
+          <else-if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="volume"/>
+              <text macro="edition"/>
+              <text macro="editor" suffix="."/>
+              <text macro="report"/>
+              <text variable="collection-title" text-case="title"/>
+              <text macro="publisher"/>
+            </group>
+          </else-if>
+          <else-if type="chapter paper-conference" match="any">
+            <group delimiter=" ">
+              <text macro="title" suffix="."/>
+              <group delimiter=", " suffix=".">
+                <group delimiter=" ">
+                  <text macro="pages"/>
+                  <text term="in" text-case="lowercase"/>
+                  <group delimiter=". ">
+                    <text variable="container-title" font-style="italic"/>
+                    <text macro="volume"/>
+                  </group>
+                </group>
+                <text variable="collection-title" font-style="italic"/>
+                <text macro="editor"/>
+              </group>
+              <text macro="publisher"/>
+            </group>
+          </else-if>
+          <else-if type="speech" match="any">
+            <group delimiter=", ">
+              <group delimiter=". ">
+                <text macro="title"/>
+                <group delimiter=" ">
+                  <text term="presented at" text-case="capitalize-first"/>
+                  <text variable="event"/>
+                </group>
+              </group>
+              <text macro="day-month"/>
+              <text variable="event-place"/>
+            </group>
+          </else-if>
+          <else-if type="webpage post post-weblog" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="publisher"/>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=". ">
+              <group delimiter=" ">
+                <text macro="title"/>
+                <text macro="editor"/>
+              </group>
+              <group suffix="." delimiter=" ">
+                <text variable="container-title" font-style="italic" text-case="title"/>
+                <group delimiter=":">
+                  <group>
+                    <text variable="volume"/>
+                    <text variable="issue" prefix="(" suffix=")"/>
+                  </group>
+                  <text variable="page"/>
+                </group>
+              </group>
+            </group>
+          </else>
+        </choose>
+      </group>
+      <text prefix=". " macro="access"/>
+    </layout>
+  </bibliography>
+</style>
