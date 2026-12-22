@@ -11,6 +11,15 @@ description: 국문 Zotero 아이템의 Extra 칸에 영문 서지(영문 저자
 
 국문 값(제목·저자·학술지 칸)은 그대로 둔다. 국문 CSL(`...-korean-mixed.csl`)이 그 값을 쓴다. 영문 값은 Extra에만 추가한다.
 
+## 불리는 방식
+
+- **단독 요청** ("○○ 컬렉션 국문 논문 영문 서지 채워줘"): 아래 1~6단계를 모두 한다.
+- **Inbox 정리 중** (`zotero-library-convention` 3장 4-1단계): 2~3단계(찾기·검증·다듬기)만 한다. 결과는 Inbox 배치안 표에 합쳐 한 번에 승인받는다. 별도 표나 별도 승인은 만들지 않는다.
+
+## 기대 수준 (실제 라이브러리로 시험한 결과)
+
+국문 학술지 논문과 학위논문은 DOI → KCI → PDF를 함께 쓰면 대부분 채워진다. **DOI만으로는 부족하다.** 시험에서 DOI 응답은 영문 제목·학술지명은 거의 다 줬지만, 영문 저자명이 완전한 경우는 절반 남짓이었다. 재단·기관 보고서처럼 영문판이 없는 자료는 한글로 남는다. 이 점을 사용자에게 미리 알린다.
+
 ## Extra 칸 형식
 
 한 줄에 하나, `키: 값`. 키는 소문자로 쓴다. Zotero는 Extra를 citeproc에 넘기고, citeproc은 이런 줄을 CSL 변수로 읽는다. 단, 아이템에 같은 변수가 이미 있으면 그 줄은 무시된다.
@@ -43,6 +52,7 @@ original-container-title: The Journal of the Korea Contents Association
 ## 건너뛰는 아이템
 
 - **번역서**(translator가 있는 국문 아이템): CSL이 이런 아이템은 일부러 국문 값으로 찍는다. Zotero의 원 출판사·`original-title` 칸에 외국 원서 정보가 들어 있는 경우가 많기 때문이다. 영문 원서를 인용할지는 사용자가 정할 일이라 표에 "번역서, 건너뜀"으로만 적는다.
+- **translator 칸이 없는 번역물**: 저자가 외국인이거나 Extra에 `원제:` 줄이 있는 국문 아이템. CSL은 이런 아이템을 번역서로 알아보지 못한다. 그래서 `original-*` 줄을 넣지 말고 표에 "번역물로 보임, 건너뜀"으로 적는다. 사용자가 원하면 translator 칸에 역자를 넣자고 제안한다. (Zotero의 KCI 번역기가 국문 논문에 넣는 `Original title: <영문 제목>` 줄은 번역물 표시가 아니다.)
 - 언어 칸이 `ko`/`ko-KR`이 아닌 아이템: 영문 CSL이 국문 처리를 하지 않는다. 실제로 국문 문헌인데 언어 칸이 비어 있거나 `Korean`, `한국어`로 적혀 있으면 `ko`로 고치자고 제안한다.
 
 ## 절차
@@ -50,6 +60,8 @@ original-container-title: The Journal of the Korea Contents Association
 ### 1. 대상 정하기
 
 사용자에게 범위를 확인한다. 예: 특정 컬렉션, 특정 원고에 인용한 문헌, `language=ko` 아이템 전체. 범위가 크면 컬렉션 단위로 나눈다. 아이템마다 다음을 읽는다: 유형, 국문 제목, 저자(순서), 학술지, DOI, URL, Extra, 언어 칸, PDF 유무.
+
+제목이 한글인데 언어 칸이 비어 있거나 `ko`가 아닌 아이템도 찾는다. 이런 아이템은 영문 서지를 채워도 CSL이 국문 문헌으로 알아보지 못한다. 언어 칸을 `ko`로 고치는 안을 함께 넣는다.
 
 ### 2. 영문 서지 찾기 (이 순서로)
 
@@ -71,20 +83,38 @@ Crossref 응답(`message`)에서 무엇을 쓰는지:
 - `container-title`: 영문 학술지명. 소문자 약칭(`economyandsociety` 등)만 있으면 쓰지 않는다.
 - `author`: 로마자 이름만 쓴다. 한글 이름이거나 비어 있으면 b로 간다.
 
-등록 데이터에서 실제로 본 문제들:
-
-- 저자가 `{"family": "Jung-Yoon Yum", "given": ""}`처럼 한 칸에 몰려 있음 → 마지막 단어를 성으로: `Yum || Jung-Yoon`
-- `{"family": "Jeong, Se-Hoon"}`처럼 쉼표가 들어 있음 → 쉼표 앞이 성: `Jeong || Se-Hoon`
-- 저자가 한글(`박경태`)이거나 아예 없음
-- 저자 수가 국문 저자 수와 다름 → 순서를 믿을 수 없으므로 쓰지 않는다
+저자가 한글(`박경태`)이거나 아예 없으면 b로 간다. 저자 수가 국문 저자 수와 다르면 순서를 믿을 수 없으므로 쓰지 않고 b로 간다.
 
 **b. KCI 논문 상세 페이지**
 
-웹 조회 도구가 있으면 KCI(kci.go.kr)에서 국문 제목으로 논문을 찾는다. 상세 페이지에 영문 제목, 영문 저자명, 영문 학술지명이 함께 나오는 경우가 많다. DOI 결과에서 빠진 저자명은 여기서 보충한다.
+웹 조회 도구가 있으면 KCI에서 논문을 찾는다. 상세 페이지에 영문 제목, 영문 저자명(`임혜빈 /Im Hye Bin`처럼 한글 이름과 나란히), 영문 학술지명, DOI가 함께 나온다. DOI 결과에서 빠진 저자명은 여기서 보충한다.
+
+- 검색: `https://www.kci.go.kr/kciportal/po/search/poArtiSearList.kci?poSearchBean.queryText=<검색어>`
+- 상세: `https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=<ART로 시작하는 ID>`
+- **전체 제목으로 검색하면 0건이 나올 수 있다.** KCI의 제목 띄어쓰기가 Zotero와 다를 수 있다(예: "뉴스 댓글" ↔ "뉴스댓글"). 제목의 핵심어 3~4개로 검색하고, 결과 목록에서 저자·학술지·연도로 맞는 논문을 고른다.
+- KCI에 DOI가 있는데 Zotero 아이템에는 DOI가 없으면, DOI 칸을 채우는 안도 표에 넣는다.
+- RISS는 자동 조회에 봇 확인 페이지를 보여 줘서 쓸 수 없었다.
 
 **c. PDF**
 
-`zotero_get_item_fulltext` 등으로 PDF 텍스트를 읽는다. 국내 학술지 논문은 대개 끝부분의 영문 초록(Abstract)에 영문 제목과 로마자 저자명이 있다. 첫 페이지 각주에 학술지 영문명이 있기도 하다.
+`zotero_get_item_fulltext` 등으로 PDF 텍스트를 읽는다. 국내 학술지 논문과 학위논문은 대개 끝부분의 영문 초록(`Abstract`, `ABSTRACT`) 바로 뒤에 영문 제목, 로마자 저자명, 소속이 있다. 학위논문은 여기서 대학 영문명도 확인된다.
+
+- **OCR이 깨진 글자**(`Tae쩌띠ng 와m`처럼 한글이 섞인 로마자)는 쓰지 않는다. 그 저자는 b(KCI)로 확인한다. 끝내 확인되지 않으면 그 논문의 `original-author`는 전부 비운다.
+- PDF 앞쪽이 DBpia·교보문고 등의 표지·워터마크뿐이고 영문 초록이 없으면 b로 간다.
+
+**검증 (모든 출처 공통). 그대로 넣지 말고 확인한다.** 시험에서 실제로 나온 문제들이다.
+
+| 문제 | 예 | 처리 |
+|---|---|---|
+| 한 칸에 몰린 이름 | `{"family": "Jung-Yoon Yum", "given": ""}` | 아래 성 확정 규칙으로 나눈다 → `Yum \|\| Jung-Yoon` |
+| 쉼표가 든 이름 | `{"family": "Jeong, Se-Hoon"}` | 쉼표 앞이 성 → `Jeong \|\| Se-Hoon` |
+| 한 페이지 안에서 이름 순서가 섞임 | `Im Hye Bin`(성 앞), `Byung-Kwan Lee`(성 뒤) | 성 확정 규칙 |
+| 성이 전부 대문자 | `KIM SeonGi` | 성은 첫 글자만 대문자 → `Kim \|\| SeonGi`. 이름은 표기 그대로 |
+| 띄어 쓴 이름 | `Im Hye Bin` | 이름 부분은 표기 그대로 둔다(`Im \|\| Hye Bin`). 하이픈을 넣거나 붙이지 않는다 |
+| HTML 기호 | `Humanities &amp; Social` | `&amp;` → `&` 등으로 되돌린다 |
+| 등록 데이터 오타 | `Socail Science Review`, `Ryuwom` | 다른 출처(KCI, PDF)와 대조한다. 출처끼리 다르면 표에 두 값을 함께 보여 주고 사용자에게 고르게 한다 |
+
+**성 확정 규칙**: 로마자 이름에서 어느 단어가 성인지는 국문 저자의 한글 성과 대조해 정한다. 김 → Kim/Gim, 이 → Lee/Yi/Rhee/Ree, 박 → Park/Bak, 정 → Jeong/Jung/Chung, 임 → Im/Lim, 오 → Oh/Oah 등. 국문 저자와 순서대로 짝지어, 각 로마자 이름에서 한글 성에 해당하는 단어를 성으로 둔다. 짝이 맞지 않거나 어느 단어가 성인지 판단할 수 없으면 그 논문의 `original-author`는 넣지 않고 표에 이유를 적는다.
 
 **d. 그래도 없으면**
 
